@@ -1,6 +1,7 @@
-CREATE TABLE stu(
-    id SERIAL PRIMARY KEY,
-    Stu_name varchar(550)  NOT NULL,
-    Stu_surname varchar(550)  NOT NULL,
-    Stu_number varchar(550) UNIQUE NOT NULL,
-    Stu_email varchar(550) UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS stu (
+    id INTEGER PRIMARY KEY,
+    stu_name VARCHAR(100) NOT NULL,
+    stu_surname VARCHAR(100) NOT NULL,
+    stu_department VARCHAR(100) NOT NULL,
+    stu_email VARCHAR(255) UNIQUE NOT NULL
+);
