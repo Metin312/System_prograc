@@ -1,7 +1,6 @@
 FROM ubuntu:22.04
 
-RUN apt-get update && apt-get install -y g++ cmake libpq-dev
-
+RUN apt-get update && apt-get install -y g++ cmake libpqxx-dev
 WORKDIR /app
 
 COPY CMakeLists.txt .
