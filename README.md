@@ -276,3 +276,11 @@ Computer Engineering Department
 Fenerbahçe University
 
 System Programming Course Project — 2026
+
+
+
+
+## 17. License
+
+This project is licensed under the MIT License.
+See the LICENSE file for further details.
