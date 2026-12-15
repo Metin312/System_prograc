@@ -1,0 +1,39 @@
+name: SIS Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+      - Developing
+      - 'feature/**'
+
+  pull_request:
+    branches:
+      - main
+      - Developing
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker
+        run: docker info
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+
+      - name: Validate Bash scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Run automated tests
+        run: bash scripts/test.sh
