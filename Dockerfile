@@ -7,6 +7,7 @@ WORKDIR /app
 COPY CMakeLists.txt .
 COPY include/ ./include/
 COPY src/ ./src/
+COPY tests/ ./tests/
 
 RUN cmake -S . -B build && cmake --build build
 
