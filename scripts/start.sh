@@ -130,19 +130,25 @@ if docker container inspect "$APP_CONTAINER" >/dev/null 2>&1; then
     docker rm -f "$APP_CONTAINER"
 fi
 
-docker create -it \
+
+docker create \
     --name "$APP_CONTAINER" \
     --network "$NETWORK_NAME" \
     -e DB_HOST="$DB_CONTAINER" \
     -e POSTGRES_USER="$POSTGRES_USER" \
     -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
     -e POSTGRES_DB="$POSTGRES_DB" \
-    "$APP_IMAGE"
+    "$APP_IMAGE" "$@"
+
+
+
+
+
 
 APP_CREATED=true
 
 echo "Starting SIS application..."
 
-docker start -ai "$APP_CONTAINER"
+docker start -a  "$APP_CONTAINER"
 
 echo "SIS application finished successfully."
