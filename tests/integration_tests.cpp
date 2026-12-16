@@ -88,6 +88,30 @@ void testDuplicateStudent(Database& db)
     cout << "[PASS] Duplicate student rejection" << endl;
 }
 
+void testDuplicateEmail(Database& db)
+{
+    bool rejected = false;
+
+    try {
+        Student duplicate(9002, "Another", "Student",
+                          "CSE", "updated@example.com");
+
+        db.addStudent(duplicate);
+    }
+    catch (const pqxx::unique_violation&) {
+        rejected = true;
+    }
+
+    check(rejected, "Duplicate email accepted");
+
+    for (const Student& student : db.listStudents()) {
+        check(student.getId() != 9002,
+              "Failed insertion created a record");
+    }
+
+    cout << "[PASS] Duplicate email rejection" << endl;
+}
+
 void testRollback(Database& db)
 {
     int count = 0;
@@ -118,6 +142,26 @@ void testDeleteStudent(Database& db)
     cout << "[PASS] Delete student" << endl;
 }
 
+void testUpdateNonexistentStudent(Database& db)
+{
+    check(
+        !db.updateStudent(9001, "email", "missing@example.com"),
+        "Nonexistent student update reported success"
+    );
+
+    cout << "[PASS] Nonexistent student update rejection" << endl;
+}
+
+void testDeleteNonexistentStudent(Database& db)
+{
+    check(
+        !db.deleteStudent(9001),
+        "Nonexistent student deletion reported success"
+    );
+
+    cout << "[PASS] Nonexistent student deletion rejection" << endl;
+}
+
 int main()
 {
     try {
@@ -128,17 +172,18 @@ int main()
 
         Database db(connectionString);
 
-        db.deleteStudent(9001);
-
         testConnection(db);
         testAddStudent(db);
         testListStudents(db);
         testUpdateStudent(db);
         testDuplicateStudent(db);
+        testDuplicateEmail(db);
         testRollback(db);
         testDeleteStudent(db);
+        testUpdateNonexistentStudent(db);
+        testDeleteNonexistentStudent(db);
 
-        cout << "\nAll 7 integration tests passed." << endl;
+        cout << "\nAll 10 integration tests passed." << endl;
 
         return 0;
     }
