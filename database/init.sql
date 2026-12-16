@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS stu (
+    id INTEGER PRIMARY KEY,
+    stu_name VARCHAR(100) NOT NULL,
+    stu_surname VARCHAR(100) NOT NULL,
+    stu_department VARCHAR(100) NOT NULL,
+    stu_email VARCHAR(255) UNIQUE NOT NULL
+);
