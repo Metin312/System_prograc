@@ -4,13 +4,13 @@ on:
   push:
     branches:
       - main
-      - Developing
+      - develop
       - 'feature/**'
 
   pull_request:
     branches:
       - main
-      - Developing
+      - develop
 
 permissions:
   contents: read
