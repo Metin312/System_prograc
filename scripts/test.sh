@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEST_NETWORK="sis_ci_network_$$"
 TEST_DB="sis_ci_db_$$"
 APP_IMAGE="sis-app:1.0"
-DB_IMAGE="postgres:14"
+DB_IMAGE="postgres:latest"
 
 cleanup() {
     echo "Cleaning up testing environment..."
