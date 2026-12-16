@@ -55,10 +55,10 @@ git clone https://github.com/Metin312/System_prograc.git
 cd System_prograc
 ```
 
-During development, the latest implementation is available on the Developing branch:
+During development, the latest implementation is available on the develop branch:
 
 ```bash
-git switch Developing
+git switch develop
 ```
 
 ## 5. Configure Environment Variables

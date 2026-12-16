@@ -136,7 +136,7 @@ cd System_prograc
 Switch to the development branch if the final application has not yet been merged into main:
 
 ```bash
-git switch Developing
+git switch develop
 ```
 
 Create the environment configuration:
