@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-VOLUME_DATA="sis_data"
+VOLUME_DATA="sis_data_v19"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

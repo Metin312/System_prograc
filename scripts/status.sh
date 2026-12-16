@@ -2,7 +2,7 @@
 set -euo pipefail
 
 NETWORK_NAME="sis_network"
-VOLUME_DATA="sis_data"
+VOLUME_DATA="sis_data_v19"
 DB_CONTAINER="sis_postgres"
 APP_CONTAINER="sis_app"
 

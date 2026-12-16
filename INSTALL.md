@@ -147,7 +147,7 @@ sudo docker network inspect sis_network
 Verify the persistent volume:
 
 ```bash
-sudo docker volume inspect sis_data
+sudo docker volume inspect sis_data_v19
 ```
 
 Test database connectivity through the application:

@@ -23,7 +23,7 @@ The application provides student record management using C++ and PostgreSQL. Doc
 | Technology | Purpose |
 |---|---|
 | C++17 | Application development |
-| PostgreSQL 14 | Database management |
+| PostgreSQL 19 (latest) | Database management |
 | libpqxx | C++ and PostgreSQL communication |
 | Docker | Containerization |
 | Bash | System automation |
@@ -50,7 +50,7 @@ The system consists of two primary Docker containers connected through a private
       sis_app           sis_postgres
     C++ Application     PostgreSQL
                              |
-                          sis_data
+                          sis_data_v19
                       Persistent Volume
 ```
 

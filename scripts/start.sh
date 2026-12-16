@@ -2,10 +2,10 @@
 set -euo pipefail
 
 NETWORK_NAME="sis_network"
-VOLUME_DATA="sis_data"
+VOLUME_DATA="sis_data_v19"
 DB_CONTAINER="sis_postgres"
 APP_CONTAINER="sis_app"
-DB_IMAGE="postgres:14"
+DB_IMAGE="postgres:latest"
 APP_IMAGE="sis-app:1.0"
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -87,7 +87,7 @@ if ! docker container inspect "$DB_CONTAINER" >/dev/null 2>&1; then
         -e POSTGRES_USER="$POSTGRES_USER" \
         -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
         -e POSTGRES_DB="$POSTGRES_DB" \
-        -v "$VOLUME_DATA:/var/lib/postgresql/data" \
+        -v "$VOLUME_DATA:/var/lib/postgresql" \
         --mount "type=bind,source=$PROJECT_DIR/database/init.sql,target=/docker-entrypoint-initdb.d/init.sql,readonly" \
         "$DB_IMAGE"
 
