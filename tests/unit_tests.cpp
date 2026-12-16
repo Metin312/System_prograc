@@ -49,6 +49,38 @@ void testInvalidId()
     cout << "[PASS] Invalid student ID" << endl;
 }
 
+void testZeroId()
+{
+    bool rejected = false;
+
+    try {
+        validateId("0");
+    }
+    catch (const invalid_argument&) {
+        rejected = true;
+    }
+
+    check(rejected, "Zero ID accepted");
+
+    cout << "[PASS] Zero student ID rejection" << endl;
+}
+
+void testIdOverflow()
+{
+    bool rejected = false;
+
+    try {
+        validateId("999999999999999999999");
+    }
+    catch (const invalid_argument&) {
+        rejected = true;
+    }
+
+    check(rejected, "Oversized ID accepted");
+
+    cout << "[PASS] Student ID overflow rejection" << endl;
+}
+
 void testValidEmail()
 {
     validateEmail("ali@school.edu");
@@ -70,6 +102,22 @@ void testInvalidEmail()
     check(rejected, "Invalid email accepted");
 
     cout << "[PASS] Invalid email" << endl;
+}
+
+void testMalformedEmail()
+{
+    bool rejected = false;
+
+    try {
+        validateEmail("ali..test@school.edu");
+    }
+    catch (const invalid_argument&) {
+        rejected = true;
+    }
+
+    check(rejected, "Malformed email accepted");
+
+    cout << "[PASS] Malformed email rejection" << endl;
 }
 
 void testValidText()
@@ -95,18 +143,57 @@ void testInvalidText()
     cout << "[PASS] Invalid text" << endl;
 }
 
+void testTextLength()
+{
+    bool rejected = false;
+
+    validateText(string(100, 'A'), "name");
+
+    try {
+        validateText(string(101, 'A'), "name");
+    }
+    catch (const invalid_argument&) {
+        rejected = true;
+    }
+
+    check(rejected, "Oversized text accepted");
+
+    cout << "[PASS] Text length boundary validation" << endl;
+}
+
+void testControlCharacters()
+{
+    bool rejected = false;
+
+    try {
+        validateText("Ali\nYilmaz", "name");
+    }
+    catch (const invalid_argument&) {
+        rejected = true;
+    }
+
+    check(rejected, "Control characters accepted");
+
+    cout << "[PASS] Control character rejection" << endl;
+}
+
 int main()
 {
     try {
         testStudent();
         testValidId();
         testInvalidId();
+        testZeroId();
+        testIdOverflow();
         testValidEmail();
         testInvalidEmail();
+        testMalformedEmail();
         testValidText();
         testInvalidText();
+        testTextLength();
+        testControlCharacters();
 
-        cout << "\nAll 7 unit tests passed." << endl;
+        cout << "\nAll 12 unit tests passed." << endl;
 
         return 0;
     }
